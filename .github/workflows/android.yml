@@ -19,4 +19,4 @@ jobs:
       - name: Build debug APK
         run: gradle -p platform/android assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
-        with: { name: NexusEngine-debug-apk, path: platform/android/app/build/outputs/apk/debug/*.apk }
+        with: { name: NexusEngine-debug-apk-build${{ github.run_number }}, path: platform/android/app/build/outputs/apk/debug/*.apk }
