@@ -12,5 +12,12 @@ android {
         externalNativeBuild { cmake { arguments '-DNX_BUILD_TESTS=OFF', '-DANDROID_STL=c++_static', '-DCMAKE_BUILD_TYPE=Release'; cppFlags '' } }
     }
     externalNativeBuild { cmake { path file('../../../CMakeLists.txt'); version '3.22.1' } }
-    buildTypes { debug { debuggable true } release { minifyEnabled false } }
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+        }
+    }
 }
