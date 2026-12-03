@@ -1,0 +1,23 @@
+{
+  "mat4_mul": {"value": 3.801690, "unit": "ns/op"},
+  "mat4_transform_point": {"value": 1.996268, "unit": "ns/op"},
+  "mat4_trs": {"value": 0.895259, "unit": "ns/op"},
+  "mat4_inverse": {"value": 59.225472, "unit": "ns/op"},
+  "quat_rotate": {"value": 1.085235, "unit": "ns/op"},
+  "jobs_small_calls": {"value": 28.341421, "unit": "us/call"},
+  "jobs_uneven": {"value": 118.295814, "unit": "ms/200calls"},
+  "jobs_large": {"value": 1.340627, "unit": "ms/call"},
+  "jobs_workers": {"value": 1.000000, "unit": "count"},
+  "render_cpu_2000_serial": {"value": 0.369231, "unit": "ms/frame"},
+  "render_visible_2000": {"value": 505.000000, "unit": "drawn"},
+  "render_draws_2000": {"value": 20.000000, "unit": "draw calls"},
+  "render_cpu_2000_jobs": {"value": 0.332471, "unit": "ms/frame"},
+  "render_cpu_20000_serial": {"value": 4.473330, "unit": "ms/frame"},
+  "render_visible_20000": {"value": 5456.000000, "unit": "drawn"},
+  "render_draws_20000": {"value": 21.000000, "unit": "draw calls"},
+  "render_cpu_20000_jobs": {"value": 3.994518, "unit": "ms/frame"},
+  "render_cpu_100000_serial": {"value": 31.328770, "unit": "ms/frame"},
+  "render_visible_100000": {"value": 27039.000000, "unit": "drawn"},
+  "render_draws_100000": {"value": 21.000000, "unit": "draw calls"},
+  "render_cpu_100000_jobs": {"value": 21.734696, "unit": "ms/frame"}
+}

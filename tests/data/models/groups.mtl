@@ -1,0 +1,21 @@
+# NEXUS test materials
+newmtl Wood
+Kd 0.8 0.6 0.4
+Ns 98
+map_Kd tex/wood.png
+
+newmtl Metal
+Kd 0.9 0.9 0.9
+Pm 1.0
+Pr 0.2
+map_Pr tex/rough.png
+map_Bump -bm 0.5 tex/flat normal.png
+
+newmtl Glass
+Kd 0.7 0.8 1.0
+d 0.3
+
+newmtl Lamp
+Kd 0.1 0.1 0.1
+Ke 1 0.5 0
+map_Ke -o 0.5 0.5 -s 2 2 tex\emit.png

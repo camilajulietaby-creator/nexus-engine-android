@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x401000" android:required="true" />
+    <uses-feature android:glEsVersion="0x00030000" android:required="false" />
+    <application android:label="Nexus Engine" android:hasCode="false" android:allowBackup="false">
+        <activity android:name="android.app.NativeActivity" android:exported="true"
+                  android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|density"
+                  android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+            <meta-data android:name="android.app.lib_name" android:value="nexus_android" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+    </application>
+</manifest>

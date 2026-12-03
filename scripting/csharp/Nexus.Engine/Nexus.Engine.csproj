@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    NEXUS managed scripting library (Stage 8). NEVER BUILT in the development sandbox (no .NET SDK there): the first `dotnet build` may need small fixes.
+    Desktop / editor (CoreCLR, hot reload):   dotnet build -c Release          -> bin/Release/net8.0/Nexus.Engine.dll (loaded through hostfxr)
+    iOS (NativeAOT static library, no JIT):   dotnet publish -r ios-arm64 -c Release -p:NativeLib=Static -p:PublishAot=true   (see docs/SCRIPTING.md; UNTESTED, needs Xcode + the iOS workload)
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Nexus.Engine</AssemblyName>
+    <RootNamespace>Nexus</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- NativeAOT trims by reachability: script classes are found by reflection, so the game assembly must be rooted. -->
+    <TrimmerRootAssembly Include="Nexus.Engine" />
+  </ItemGroup>
+</Project>

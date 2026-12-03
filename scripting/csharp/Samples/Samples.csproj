@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Example game scripts. Same shape as the Scripts/Game.csproj the editor generates for a project. NEVER BUILT (no .NET SDK in the development sandbox). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Samples</AssemblyName>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Nexus.Engine/Nexus.Engine.csproj"><Private>false</Private></ProjectReference>
+  </ItemGroup>
+</Project>
