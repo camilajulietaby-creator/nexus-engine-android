@@ -102,5 +102,6 @@ endif()
 
 # ---- Android (Vulkan 1.3): the shared library loaded by NativeActivity. Build through platform/android (Gradle) with -DNX_BUILD_TESTS=OFF ----
 if(ANDROID)
+  enable_language(C)   # android_native_app_glue.c
   add_subdirectory(platform/android/jni)
 endif()
