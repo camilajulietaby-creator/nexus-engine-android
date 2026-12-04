@@ -323,6 +323,10 @@ bool runImport(const uint8_t* bytes,size_t size,const std::string& path,ModelDat
       return failWith("cannot load buffer "+std::to_string(i)+(data->buffers[i].uri&&std::strncmp(data->buffers[i].uri,"data:",5)?" ('"+str(data->buffers[i].uri)+"')":"")+": "+resultText(r));
     return failWith(std::string("cannot load buffers: ")+resultText(r));
   }
+  // cgltf_validate() reads sparse-accessor indices BEFORE it checks that every bufferView lies inside its buffer (heap-buffer-overflow found by fuzzing a corrupt file): check that first.
+  for(size_t i=0;i<data->buffer_views_count;i++){ const cgltf_buffer_view& v=data->buffer_views[i];
+    if(!v.buffer) return failWith("bufferView "+std::to_string(i)+" has no buffer");
+    if(v.offset>v.buffer->size||v.size>v.buffer->size-v.offset) return failWith("bufferView "+std::to_string(i)+" lies outside its buffer"); }
   r=cgltf_validate(data.get());
   if(r!=cgltf_result_success) return failWith(std::string("validation failed: ")+resultText(r));
   try{

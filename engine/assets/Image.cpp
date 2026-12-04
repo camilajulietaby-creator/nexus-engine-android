@@ -240,6 +240,7 @@ struct JHuff { uint8_t lookLen[512]; uint8_t lookSym[512]; int32_t maxcode[18]; 
     for(int len=1;len<=16;len++){
       valoff[len]=k-code;
       for(int i=0;i<counts[len-1];i++,k++,code++){
+        if(code>=(1<<len)) fail("bad JPEG Huffman table");   // over-subscribed table: reject BEFORE indexing the 512-entry lookup (was an out-of-bounds write on corrupt files)
         if(len<=9){ int shift=9-len; for(int f=0;f<(1<<shift);f++){ lookLen[(code<<shift)|f]=(uint8_t)len; lookSym[(code<<shift)|f]=vals[k]; } }
       }
       maxcode[len]=counts[len-1]?code-1:-1;

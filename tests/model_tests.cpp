@@ -326,7 +326,26 @@ static void testAssetManager(){
   CHECK(deviceBuffers(dev)==baseBuffers&&ml.stats().instances==baseInstances);
 }
 
+// Regression (found by fuzzing): a JPEG whose DHT declares more codes than the code space allows wrote outside the 512-entry Huffman lookup.
+static void testCorruptJpeg(){
+  std::printf("models: corrupt JPEG Huffman table is rejected\n");
+  std::vector<uint8_t> j={0xFF,0xD8, 0xFF,0xC4,0x00,0x00, 0x00};                    // SOI, DHT (length patched below), class 0 / id 0
+  uint8_t counts[16]={}; counts[0]=200; counts[1]=200;                                // 400 codes of length <= 2: impossible
+  j.insert(j.end(),counts,counts+16); for(int i=0;i<256;i++) j.push_back((uint8_t)i);
+  const size_t len=j.size()-4; j[4]=(uint8_t)(len>>8); j[5]=(uint8_t)len; j.push_back(0xFF); j.push_back(0xD9);
+  Image im; std::string err; CHECK(!decodeImage(j.data(),j.size(),im,&err));
+}
+
+static void testCorruptGltfBufferView(){
+  std::printf("models: bufferView outside its buffer is rejected (sparse accessor)\n");
+  const std::string j="{\"asset\":{\"version\":\"2.0\"},\"buffers\":[{\"byteLength\":4,\"uri\":\"data:application/octet-stream;base64,AAAAAA==\"}],"
+    "\"bufferViews\":[{\"buffer\":0,\"byteOffset\":100000,\"byteLength\":4}],\"accessors\":[{\"componentType\":5126,\"count\":4,\"type\":\"SCALAR\","
+    "\"sparse\":{\"count\":1,\"indices\":{\"bufferView\":0,\"componentType\":5123},\"values\":{\"bufferView\":0}}}]}";
+  ModelData md; std::string err; CHECK(!importGltfFromMemory((const uint8_t*)j.data(),j.size(),"corrupt.gltf",md,&err)); CHECK(err.find("outside")!=std::string::npos);
+}
+
 int main(){
+  testCorruptGltfBufferView(); testCorruptJpeg();
   testKhronos(); testOwnFixtures(); testErrors(); testAssetManager();
   std::printf(fails?"%d FAILED\n":"MODEL TESTS PASSED\n",fails); return fails?1:0;
 }
